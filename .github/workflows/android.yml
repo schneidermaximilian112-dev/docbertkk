@@ -24,7 +24,14 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Android SDK installieren
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+      - name: Android-Lizenzen akzeptieren
+        run: yes | sdkmanager --licenses
 
       - name: Gradle einrichten
         uses: gradle/actions/setup-gradle@v4
@@ -39,3 +46,4 @@ jobs:
         with:
           name: DOCBERT-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
